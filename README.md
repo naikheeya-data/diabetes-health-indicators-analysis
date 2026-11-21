@@ -82,3 +82,17 @@ The report includes the project introduction, data and methods, descriptive summ
 ## Reproducibility
 
 The analysis is organized into separate R scripts and an R Markdown report. The Makefile automates PDF generation, making the project easier to reproduce.
+
+### Package Environment
+
+This project uses the `renv` package to manage and keep track of the R packages required for the analysis.
+
+To restore the package environment, open the project directory in the terminal and run:
+
+```bash
+make install
+```
+
+This command runs `renv::restore()` using the package versions recorded in `renv.lock`.
+
+If packages are added or updated in the project, run `renv::snapshot()` in the R console to update the lockfile.
