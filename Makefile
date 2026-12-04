@@ -1,5 +1,5 @@
 
-.PHONY: all clean install
+.PHONY: all clean install report
 
 all: diabetes_project.pdf
 
@@ -11,3 +11,10 @@ install:
 
 clean:
 	rm -f diabetes_project.pdf
+
+report:
+	mkdir -p report
+		docker run --platform linux/amd64 --rm -v "$$(pwd)/report:/home/rstudio/project/report" heeyanaik1/diabetes-health-indicators-analysis:latest
+		
+		
+		

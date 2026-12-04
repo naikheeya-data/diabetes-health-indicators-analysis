@@ -96,3 +96,46 @@ make install
 This command runs `renv::restore()` using the package versions recorded in `renv.lock`.
 
 If packages are added or updated in the project, run `renv::snapshot()` in the R console to update the lockfile.
+
+
+## Docker
+
+This project is available as a public Docker image on Docker Hub:
+
+[heeyanaik1/diabetes-health-indicators-analysis](https://hub.docker.com/r/heeyanaik1/diabetes-health-indicators-analysis)
+
+### Build the Docker image
+
+From the project root directory, run:
+
+```bash
+docker build --platform linux/amd64 -t heeyanaik1/diabetes-health-indicators-analysis:latest .
+```
+
+### Run the automated report
+
+Make sure Docker Desktop is running. From the project root directory, run:
+
+```bash
+make report
+```
+
+This Make target runs the public Docker image and mounts the local `report/` directory into the container. Docker automatically downloads the image from Docker Hub if it is not already available locally.
+
+When the command finishes, the generated PDF report will be available at:
+
+```text
+report/diabetes_project.pdf
+```
+
+The `report/` directory is created automatically if it does not exist.
+
+### Pull the Docker image manually
+
+To download the image without running the report, use:
+
+```bash
+docker pull heeyanaik1/diabetes-health-indicators-analysis:latest
+```
+
+**Note:** The Docker image is built for the `linux/amd64` platform. The Make target specifies this platform when running the container.
