@@ -104,6 +104,11 @@ This project is available as a public Docker image on Docker Hub:
 
 [heeyanaik1/diabetes-health-indicators-analysis](https://hub.docker.com/r/heeyanaik1/diabetes-health-indicators-analysis)
 
+### Available Docker tags
+
+- `latest` — Most recent published image.
+- `v1` — Version 1 release.
+
 ### Build the Docker image
 
 From the project root directory, run:
@@ -132,10 +137,16 @@ The `report/` directory is created automatically if it does not exist.
 
 ### Pull the Docker image manually
 
-To download the image without running the report, use:
+To download the latest image:
 
 ```bash
 docker pull heeyanaik1/diabetes-health-indicators-analysis:latest
+```
+
+To download the version 1 release:
+
+```bash
+docker pull heeyanaik1/diabetes-health-indicators-analysis:v1
 ```
 
 **Note:** The Docker image is built for the `linux/amd64` platform. The Make target specifies this platform when running the container.
